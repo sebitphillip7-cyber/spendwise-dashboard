@@ -1,97 +1,118 @@
-# SpendWise – JavaScript Foundation
+# SpendWise – Interactive Budget Dashboard
 
 ## Project Description
 
-SpendWise is a personal budgeting application designed to help users understand their income, expenses, and remaining balance.
+SpendWise is a personal budgeting application developed using HTML, CSS, and JavaScript. It helps users track their income, expenses, spending categories, and remaining balance.
 
-This project builds on the existing SpendWise dashboard by introducing JavaScript functionality. Users can enter their monthly income, budget, and expenses and receive calculated financial results.
+This project was improved during PLP Week 6 to make the dashboard interactive.
 
-## JavaScript Concepts Implemented
+## Improvements Made This Week
 
-The following JavaScript concepts were implemented:
+The following features were added:
 
-1. **Variables:** Used to store monthly income, budgets, and different expense categories.
-2. **Data Types:** Used numbers for financial calculations and strings for messages.
-3. **User Input:** Used the `prompt()` function to collect financial information from users.
-4. **Type Conversion:** Used `Number()` to convert user input into numeric values.
-5. **Conditional Statements:** Used `if`, `else`, and validation conditions to check user input and budget results.
-6. **Loops:** Used a `while` loop to request valid information until the user enters an acceptable amount.
-7. **Functions:** Created reusable functions to calculate balances, calculate total expenses, validate input, and display financial summaries.
-8. **Console Output:** Used `console.log()` to display financial information and calculation results.
+- An interactive expense submission form.
+- Automatic calculation of total expenses.
+- Automatic calculation of the remaining balance.
+- Dynamic financial summary updates.
+- Expense category tracking.
+- Recent transaction display.
+- Budget warnings when spending exceeds the monthly budget.
+- Input validation to prevent invalid expense records.
 
-## How Variables Are Used
+## 1. Conditional Statements
 
-Variables store important financial information in the application.
+Conditional statements (`if`, `else if`, and `else`) are used to evaluate spending against the monthly budget.
 
-Examples include:
+The application displays different messages depending on whether expenses are below, equal to, or above the budget.
 
-- `monthlyIncome` – stores monthly income.
-- `monthlyBudget` – stores the monthly budget.
-- `foodExpense` – stores food expenses.
-- `transportExpense` – stores transport expenses.
-- `rentExpense` – stores rent expenses.
-- `userExpenses` – stores expenses entered by the user.
+## 2. Arrays
 
-The `let` keyword is used to declare variables.
+Arrays are used to store multiple expense records.
 
-## How User Input Is Collected
+Each expense contains:
+- Expense name
+- Amount
+- Category
 
-The application uses JavaScript's `prompt()` function to ask users for:
+The `expenses` array allows users to add new records without creating separate variables for every expense.
 
-- Monthly income.
-- Monthly budget.
-- Total expenses.
+The `push()` method adds new expenses to the array.
 
-The `Number()` function converts the entered information into numbers.
+## 3. Loops
 
-A reusable validation function checks that users enter valid amounts. Invalid values are rejected and users are asked to try again.
+For loops are used to process expense records.
 
-## How Calculations Are Performed
+They help the application:
+- Calculate total expenses.
+- Display all transactions.
+- Calculate spending for individual categories.
 
-SpendWise calculates the remaining balance by subtracting total expenses from the monthly budget.
+This makes it easier to manage multiple expense records.
 
-**Formula:**
+## 4. DOM Manipulation
 
-Remaining Balance = Monthly Budget - Total Expenses
+The Document Object Model (DOM) allows JavaScript to interact with HTML elements.
 
-Example:
+SpendWise uses:
+- `document.getElementById()` to select HTML elements.
+- `textContent` to update dashboard information.
+- `document.createElement()` to create transaction elements.
+- `appendChild()` to display new transactions.
 
-85,000 - 35,000 = 50,000
+This allows financial information to update directly on the webpage.
 
-The remaining balance is KSh 50,000.
+## 5. Event Listeners
 
-The application also calculates total expenses by adding the individual expense categories.
+The application uses `addEventListener()` to respond to user actions.
 
-## How Functions Help Organize the Code
+The expense form listens for the `submit` event.
 
-Functions make the application easier to organize, understand, and maintain.
+When a user submits an expense:
+1. JavaScript collects the entered information.
+2. The application validates the information.
+3. The new expense is added to the array.
+4. Financial calculations are updated.
+5. The transaction list is refreshed.
+6. A success message is displayed.
 
-The project includes:
+The `preventDefault()` method prevents the page from refreshing when the form is submitted.
 
-- `getValidAmount()` – collects and validates user input.
-- `calculateBalance()` – calculates the remaining budget.
-- `calculateTotalExpenses()` – adds expense categories.
-- `displaySummary()` – displays the user's financial summary.
+## 6. Challenges Encountered and Solutions
 
-These functions help avoid repeating code and make the application reusable.
+One challenge was connecting JavaScript functionality to the correct HTML elements.
 
-## Project Files
+This was resolved by assigning unique IDs to HTML elements and selecting them using `getElementById()`.
 
-The project contains the following files:
+Another challenge was managing multiple expense records. This was solved by using arrays and loops.
 
-- `index.html` – provides the dashboard structure.
-- `style.css` – provides the dashboard styling.
-- `script.js` – contains the JavaScript functionality.
-- `README.md` – explains the project and its implementation.
+Updating the dashboard automatically was also a challenge. DOM manipulation and event listeners were used to ensure that the information changes immediately after an expense is submitted.
+
+## Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Visual Studio Code
+- Git and GitHub
 
 ## How to Run the Project
 
 1. Download or clone the repository.
 2. Open the project folder in Visual Studio Code.
-3. Open `index.html` in a web browser.
-4. Enter your financial information when prompted.
-5. Open the browser Developer Tools and select Console to view the results.
+3. Open `index.html` using Live Server.
+4. Enter an expense name, amount, and category.
+5. Click Add Expense.
+6. View the updated financial dashboard.
+
+## Project Files
+
+- `index.html` – Application structure.
+- `style.css` – Application styling and responsive layout.
+- `script.js` – Application logic and interactivity.
+- `README.md` – Project documentation.
 
 ## Conclusion
 
-SpendWise demonstrates the practical application of JavaScript fundamentals, including variables, data types, user input, calculations, conditional statements, loops, and reusable functions.
+SpendWise demonstrates how JavaScript can make a budgeting application interactive through conditional statements, arrays, loops, DOM manipulation, functions, and event listeners.
+
+The application allows users to manage expense records and monitor their spending directly from the dashboard.

@@ -17,11 +17,10 @@
 
             <nav class="navigation">
                 <a href="#" class="active">Dashboard</a>
-                <a href="#">Transactions</a>
-                <a href="#">Categories</a>
-                <a href="#">Budgets</a>
-                <a href="#">Reports</a>
-                <a href="#">Settings</a>
+                <a href="#transactions">Transactions</a>
+                <a href="#categories">Categories</a>
+                <a href="#budget">Budgets</a>
+                <a href="#transactions">Reports</a>
             </nav>
         </aside>
 
@@ -43,74 +42,144 @@
 
             <!-- Financial Summary -->
             <section class="summary">
+
                 <div class="summary-card">
                     <h3>Total Balance</h3>
-                    <p>KSh 85,000</p>
+                    <p id="totalBalance">KSh 85,000</p>
                 </div>
 
                 <div class="summary-card">
                     <h3>Monthly Income</h3>
-                    <p>KSh 120,000</p>
+                    <p id="monthlyIncome">KSh 120,000</p>
                 </div>
 
                 <div class="summary-card">
                     <h3>Monthly Expenses</h3>
-                    <p>KSh 35,000</p>
+                    <p id="monthlyExpenses">KSh 35,000</p>
                 </div>
+
+            </section>
+
+            <!-- Budget Information -->
+            <section class="categories" id="budget">
+                <h2>Budget Overview</h2>
+                <p id="budgetMessage" aria-live="polite">
+                    Welcome to SpendWise. Track your spending here.
+                </p>
+            </section>
+
+            <!-- Add Expense Form -->
+            <section class="categories">
+                <h2>Add New Expense</h2>
+
+                <form id="expenseForm">
+
+                    <div>
+                        <label for="expenseName">Expense Name</label>
+                        <input
+                            type="text"
+                            id="expenseName"
+                            placeholder="e.g. Lunch"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="expenseAmount">Amount (KSh)</label>
+                        <input
+                            type="number"
+                            id="expenseAmount"
+                            placeholder="e.g. 500"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="expenseCategory">Category</label>
+
+                        <select id="expenseCategory" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Utilities">Utilities</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Add Expense</button>
+
+                </form>
+
+                <p id="formMessage" aria-live="polite"></p>
             </section>
 
             <!-- Expense Categories -->
-            <section class="categories">
+            <section class="categories" id="categories">
+
                 <h2>Expense Categories</h2>
 
-                <div class="card-container">
+                <div class="card-container" id="categoryContainer">
 
-                    <article class="category-card" tabindex="0">
+                    <article class="category-card">
                         <h3>Food</h3>
-                        <p>KSh 8,500</p>
+                        <p id="foodTotal">KSh 8,500</p>
                         <span>Monthly spending</span>
                     </article>
 
-                    <article class="category-card" tabindex="0">
+                    <article class="category-card">
                         <h3>Transport</h3>
-                        <p>KSh 4,000</p>
+                        <p id="transportTotal">KSh 4,000</p>
                         <span>Monthly spending</span>
                     </article>
 
-                    <article class="category-card" tabindex="0">
+                    <article class="category-card">
                         <h3>Rent</h3>
-                        <p>KSh 12,000</p>
+                        <p id="rentTotal">KSh 12,000</p>
                         <span>Monthly spending</span>
                     </article>
 
-                    <article class="category-card" tabindex="0">
+                    <article class="category-card">
                         <h3>Entertainment</h3>
-                        <p>KSh 3,500</p>
+                        <p id="entertainmentTotal">KSh 3,500</p>
                         <span>Monthly spending</span>
                     </article>
 
-                    <article class="category-card" tabindex="0">
-                        <h3>Savings</h3>
-                        <p>KSh 5,000</p>
-                        <span>Monthly savings</span>
+                    <article class="category-card">
+                        <h3>Utilities</h3>
+                        <p id="utilitiesTotal">KSh 2,000</p>
+                        <span>Monthly spending</span>
                     </article>
 
-                    <article class="category-card" tabindex="0">
-                        <h3>Utilities</h3>
-                        <p>KSh 2,000</p>
+                    <article class="category-card">
+                        <h3>Other</h3>
+                        <p id="otherTotal">KSh 0</p>
                         <span>Monthly spending</span>
                     </article>
 
                 </div>
+            </section>
+
+            <!-- Transactions -->
+            <section class="categories" id="transactions">
+
+                <h2>Recent Transactions</h2>
+
+                <div class="transaction-list" id="expenseList">
+                    <p>No new expenses added yet.</p>
+                </div>
+
             </section>
 
         </main>
 
     </div>
 
-
-<script src="script.js"></script>
-
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 
 </body>
 </html>

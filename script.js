@@ -1,165 +1,291 @@
 
-// ========================================
-// SPENDWISE - JAVASCRIPT FOUNDATION
-// ========================================
+// ==========================================
+// SPENDWISE - WEEK 6 INTERACTIVE APPLICATION
+// ==========================================
 
 console.log("Welcome to SpendWise!");
 console.log("JavaScript is working successfully.");
 
-// ========================================
-// 1. STORE APPLICATION DATA
-// ========================================
+// ==========================================
+// 1. APPLICATION DATA
+// ==========================================
 
 // Monthly financial information
 let monthlyIncome = 120000;
 let monthlyBudget = 85000;
 
-// Expense categories
-let foodExpense = 8500;
-let transportExpense = 4000;
-let rentExpense = 12000;
-let entertainmentExpense = 3500;
-let savings = 5000;
-let utilitiesExpense = 2000;
+// Store multiple expense records in an array
+let expenses = [
+    { name: "Groceries", amount: 8500, category: "Food" },
+    { name: "Bus Fare", amount: 4000, category: "Transport" },
+    { name: "House Rent", amount: 12000, category: "Rent" },
+    { name: "Movie Ticket", amount: 3500, category: "Entertainment" },
+    { name: "Electricity", amount: 2000, category: "Utilities" }
+];
 
-// Display stored financial information
-console.log("===== SPENDWISE FINANCIAL DATA =====");
+// ==========================================
+// 2. SELECT HTML ELEMENTS
+// ==========================================
 
-console.log("Monthly Income: KSh " + monthlyIncome);
-console.log("Monthly Budget: KSh " + monthlyBudget);
+const expenseForm = document.getElementById("expenseForm");
 
-console.log("Food: KSh " + foodExpense);
-console.log("Transport: KSh " + transportExpense);
-console.log("Rent: KSh " + rentExpense);
-console.log("Entertainment: KSh " + entertainmentExpense);
-console.log("Savings: KSh " + savings);
-console.log("Utilities: KSh " + utilitiesExpense);
+const expenseNameInput = document.getElementById("expenseName");
+const expenseAmountInput = document.getElementById("expenseAmount");
+const expenseCategoryInput = document.getElementById("expenseCategory");
 
-// ========================================
-// 2. COLLECT AND VALIDATE USER INPUT
-// ========================================
+const totalBalanceDisplay = document.getElementById("totalBalance");
+const monthlyIncomeDisplay = document.getElementById("monthlyIncome");
+const monthlyExpensesDisplay = document.getElementById("monthlyExpenses");
 
-// Reusable function for collecting valid amounts
-function getValidAmount(message, allowZero = false) {
+const expenseList = document.getElementById("expenseList");
+const budgetMessage = document.getElementById("budgetMessage");
+const formMessage = document.getElementById("formMessage");
 
-    while (true) {
+// ==========================================
+// 3. FORMAT MONEY
+// ==========================================
 
-        let input = prompt(message);
+function formatMoney(amount) {
+    return "KSh " + amount.toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
 
-        // Stop if the user cancels
-        if (input === null) {
-            return null;
-        }
+// ==========================================
+// 4. CALCULATE TOTAL EXPENSES USING A LOOP
+// ==========================================
 
-        let amount = Number(input);
+function calculateTotalExpenses() {
 
-        if (
-            input.trim() !== "" &&
-            Number.isFinite(amount) &&
-            (allowZero ? amount >= 0 : amount > 0)
-        ) {
-            return amount;
-        }
+    let total = 0;
 
-        alert("Please enter a valid " +
-            (allowZero ? "non-negative" : "positive") +
-            " number.");
+    // Loop through every expense record
+    for (let i = 0; i < expenses.length; i++) {
+
+        total += expenses[i].amount;
+
     }
+
+    return total;
 }
 
-// Collect information from the user
-let userIncome = getValidAmount(
-    "Enter your monthly income (KSh):"
-);
+// ==========================================
+// 5. CALCULATE BALANCE
+// ==========================================
 
-let userBudget = userIncome === null ? null :
-    getValidAmount("Enter your monthly budget (KSh):");
+function calculateBalance() {
 
-let userExpenses = userBudget === null ? null :
-    getValidAmount("Enter your total expenses (KSh):", true);
+    let totalExpenses = calculateTotalExpenses();
 
-// ========================================
-// 3. BUDGET CALCULATION FUNCTION
-// ========================================
-
-function calculateBalance(budget, expenses) {
-
-    return budget - expenses;
-
+    return monthlyIncome - totalExpenses;
 }
 
-// ========================================
-// 4. TOTAL EXPENSES FUNCTION
-// ========================================
+// ==========================================
+// 6. UPDATE FINANCIAL SUMMARY
+// ==========================================
 
-function calculateTotalExpenses(
-    food,
-    transport,
-    rent,
-    entertainment,
-    utilities
-) {
+function updateSummary() {
 
-    return food + transport + rent +
-        entertainment + utilities;
+    let totalExpenses = calculateTotalExpenses();
 
-}
+    let balance = calculateBalance();
 
-// ========================================
-// 5. DISPLAY FINANCIAL SUMMARY FUNCTION
-// ========================================
+    monthlyIncomeDisplay.textContent = formatMoney(monthlyIncome);
 
-function displaySummary(income, budget, expenses) {
+    monthlyExpensesDisplay.textContent = formatMoney(totalExpenses);
 
-    let remainingBalance = calculateBalance(budget, expenses);
+    totalBalanceDisplay.textContent = formatMoney(balance);
 
-    console.log("===== SPENDWISE FINANCIAL SUMMARY =====");
+    // Update budget feedback using conditionals
+    if (totalExpenses > monthlyBudget) {
 
-    console.log("Monthly Income: KSh " + income);
-    console.log("Monthly Budget: KSh " + budget);
-    console.log("Total Expenses: KSh " + expenses);
-    console.log("Remaining Balance: KSh " + remainingBalance);
+        budgetMessage.textContent =
+            "Warning! You have exceeded your monthly budget.";
 
-    if (remainingBalance < 0) {
-        console.log("Warning: You have exceeded your budget!");
+    } else if (totalExpenses === monthlyBudget) {
+
+        budgetMessage.textContent =
+            "You have reached your monthly budget limit.";
+
     } else {
-        console.log("Good job! You are within your budget.");
+
+        budgetMessage.textContent =
+            "Good job! You are within your monthly budget.";
+
     }
+
 }
 
-// ========================================
-// 6. RUN THE APPLICATION
-// ========================================
+// ==========================================
+// 7. DISPLAY EXPENSE RECORDS USING A LOOP
+// ==========================================
 
-if (
-    userIncome !== null &&
-    userBudget !== null &&
-    userExpenses !== null
-) {
+function displayExpenses() {
 
-    console.log("===== USER BUDGET INFORMATION =====");
+    // Clear previous transactions
+    expenseList.innerHTML = "";
 
-    console.log("Your Income: KSh " + userIncome);
-    console.log("Your Budget: KSh " + userBudget);
-    console.log("Your Expenses: KSh " + userExpenses);
+    // Check whether there are expenses
+    if (expenses.length === 0) {
 
-    // Calculate expenses from stored categories
-    let totalCategoryExpenses = calculateTotalExpenses(
-        foodExpense,
-        transportExpense,
-        rentExpense,
-        entertainmentExpense,
-        utilitiesExpense
-    );
+        expenseList.textContent = "No expenses recorded yet.";
 
-    console.log(
-        "Total Category Expenses: KSh " + totalCategoryExpenses
-    );
+        return;
 
-    // Display the financial summary
-    displaySummary(userIncome, userBudget, userExpenses);
+    }
 
-} else {
+    // Loop through all expense records
+    for (let i = 0; i < expenses.length; i++) {
 
-    console.log("SpendWise stopped because input was cancelled.");
+        const expense = expenses[i];
+
+        const expenseItem = document.createElement("div");
+
+        expenseItem.className = "transaction-item";
+
+        const expenseDetails = document.createElement("p");
+
+        expenseDetails.textContent =
+            expense.name + " - " + expense.category;
+
+        const expenseAmount = document.createElement("p");
+
+        expenseAmount.textContent = formatMoney(expense.amount);
+
+        expenseItem.appendChild(expenseDetails);
+
+        expenseItem.appendChild(expenseAmount);
+
+        expenseList.appendChild(expenseItem);
+
+    }
+
 }
+
+// ==========================================
+// 8. UPDATE EXPENSE CATEGORY TOTALS
+// ==========================================
+
+function updateCategoryTotals() {
+
+    // Create an object to store category totals
+    let categoryTotals = {
+        Food: 0,
+        Transport: 0,
+        Rent: 0,
+        Entertainment: 0,
+        Utilities: 0,
+        Other: 0
+    };
+
+    // Loop through all expenses
+    for (let i = 0; i < expenses.length; i++) {
+
+        let category = expenses[i].category;
+
+        let amount = expenses[i].amount;
+
+        if (categoryTotals[category] !== undefined) {
+
+            categoryTotals[category] += amount;
+
+        }
+
+    }
+
+    // Update the webpage
+    document.getElementById("foodTotal").textContent =
+        formatMoney(categoryTotals.Food);
+
+    document.getElementById("transportTotal").textContent =
+        formatMoney(categoryTotals.Transport);
+
+    document.getElementById("rentTotal").textContent =
+        formatMoney(categoryTotals.Rent);
+
+    document.getElementById("entertainmentTotal").textContent =
+        formatMoney(categoryTotals.Entertainment);
+
+    document.getElementById("utilitiesTotal").textContent =
+        formatMoney(categoryTotals.Utilities);
+
+    document.getElementById("otherTotal").textContent =
+        formatMoney(categoryTotals.Other);
+
+}
+
+// ==========================================
+// 9. HANDLE USER FORM SUBMISSION
+// ==========================================
+
+expenseForm.addEventListener("submit", function(event) {
+
+    // Prevent the page from refreshing
+    event.preventDefault();
+
+    // Collect user input
+    let name = expenseNameInput.value.trim();
+
+    let amount = Number(expenseAmountInput.value);
+
+    let category = expenseCategoryInput.value;
+
+    // Validate user input
+    if (name === "" || category === "" ||
+        !Number.isFinite(amount) || amount <= 0) {
+
+        formMessage.textContent =
+            "Please enter a valid expense name, amount and category.";
+
+        return;
+
+    }
+
+    // Store the new expense in the array
+    let newExpense = {
+        name: name,
+        amount: amount,
+        category: category
+    };
+
+    expenses.push(newExpense);
+
+    // Display success message
+    formMessage.textContent =
+        "Expense added successfully!";
+
+    // Update the dashboard
+    updateSummary();
+
+    displayExpenses();
+
+    updateCategoryTotals();
+
+    // Clear the form
+    expenseForm.reset();
+
+});
+
+// ==========================================
+// 10. INITIALIZE THE APPLICATION
+// ==========================================
+
+function initializeApp() {
+
+    console.log("SpendWise application initialized.");
+
+    updateSummary();
+
+    displayExpenses();
+
+    updateCategoryTotals();
+
+    console.log("Total Expenses: " + calculateTotalExpenses());
+
+    console.log("Remaining Balance: " + calculateBalance());
+
+}
+
+// Start the application
+initializeApp();
