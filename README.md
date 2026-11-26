@@ -94,6 +94,7 @@ Updating the dashboard automatically was also a challenge. DOM manipulation and 
 - JavaScript
 - Visual Studio Code
 - Git and GitHub
+- Netlify
 
 ## How to Run the Project
 
@@ -116,6 +117,7 @@ Updating the dashboard automatically was also a challenge. DOM manipulation and 
 SpendWise demonstrates how JavaScript can make a budgeting application interactive through conditional statements, arrays, loops, DOM manipulation, functions, and event listeners.
 
 The application allows users to manage expense records and monitor their spending directly from the dashboard.
+
 ## Live Website
 
 SpendWise is deployed and publicly accessible through Netlify.

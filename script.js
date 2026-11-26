@@ -6,15 +6,11 @@
 console.log("Welcome to SpendWise!");
 console.log("JavaScript is working successfully.");
 
-// ==========================================
 // 1. APPLICATION DATA
-// ==========================================
 
-// Monthly financial information
 let monthlyIncome = 120000;
 let monthlyBudget = 85000;
 
-// Store multiple expense records in an array
 let expenses = [
     { name: "Groceries", amount: 8500, category: "Food" },
     { name: "Bus Fare", amount: 4000, category: "Transport" },
@@ -23,9 +19,7 @@ let expenses = [
     { name: "Electricity", amount: 2000, category: "Utilities" }
 ];
 
-// ==========================================
 // 2. SELECT HTML ELEMENTS
-// ==========================================
 
 const expenseForm = document.getElementById("expenseForm");
 
@@ -41,9 +35,7 @@ const expenseList = document.getElementById("expenseList");
 const budgetMessage = document.getElementById("budgetMessage");
 const formMessage = document.getElementById("formMessage");
 
-// ==========================================
 // 3. FORMAT MONEY
-// ==========================================
 
 function formatMoney(amount) {
     return "KSh " + amount.toLocaleString("en-KE", {
@@ -52,52 +44,36 @@ function formatMoney(amount) {
     });
 }
 
-// ==========================================
-// 4. CALCULATE TOTAL EXPENSES USING A LOOP
-// ==========================================
+// 4. CALCULATE TOTAL EXPENSES
 
 function calculateTotalExpenses() {
 
     let total = 0;
 
-    // Loop through every expense record
     for (let i = 0; i < expenses.length; i++) {
-
         total += expenses[i].amount;
-
     }
 
     return total;
 }
 
-// ==========================================
 // 5. CALCULATE BALANCE
-// ==========================================
 
 function calculateBalance() {
-
-    let totalExpenses = calculateTotalExpenses();
-
-    return monthlyIncome - totalExpenses;
+    return monthlyIncome - calculateTotalExpenses();
 }
 
-// ==========================================
 // 6. UPDATE FINANCIAL SUMMARY
-// ==========================================
 
 function updateSummary() {
 
     let totalExpenses = calculateTotalExpenses();
-
     let balance = calculateBalance();
 
     monthlyIncomeDisplay.textContent = formatMoney(monthlyIncome);
-
     monthlyExpensesDisplay.textContent = formatMoney(totalExpenses);
-
     totalBalanceDisplay.textContent = formatMoney(balance);
 
-    // Update budget feedback using conditionals
     if (totalExpenses > monthlyBudget) {
 
         budgetMessage.textContent =
@@ -114,34 +90,24 @@ function updateSummary() {
             "Good job! You are within your monthly budget.";
 
     }
-
 }
 
-// ==========================================
-// 7. DISPLAY EXPENSE RECORDS USING A LOOP
-// ==========================================
+// 7. DISPLAY EXPENSE RECORDS
 
 function displayExpenses() {
 
-    // Clear previous transactions
     expenseList.innerHTML = "";
 
-    // Check whether there are expenses
     if (expenses.length === 0) {
-
         expenseList.textContent = "No expenses recorded yet.";
-
         return;
-
     }
 
-    // Loop through all expense records
     for (let i = 0; i < expenses.length; i++) {
 
         const expense = expenses[i];
 
         const expenseItem = document.createElement("div");
-
         expenseItem.className = "transaction-item";
 
         const expenseDetails = document.createElement("p");
@@ -154,22 +120,16 @@ function displayExpenses() {
         expenseAmount.textContent = formatMoney(expense.amount);
 
         expenseItem.appendChild(expenseDetails);
-
         expenseItem.appendChild(expenseAmount);
 
         expenseList.appendChild(expenseItem);
-
     }
-
 }
 
-// ==========================================
-// 8. UPDATE EXPENSE CATEGORY TOTALS
-// ==========================================
+// 8. UPDATE CATEGORY TOTALS
 
 function updateCategoryTotals() {
 
-    // Create an object to store category totals
     let categoryTotals = {
         Food: 0,
         Transport: 0,
@@ -179,22 +139,16 @@ function updateCategoryTotals() {
         Other: 0
     };
 
-    // Loop through all expenses
     for (let i = 0; i < expenses.length; i++) {
 
         let category = expenses[i].category;
-
         let amount = expenses[i].amount;
 
         if (categoryTotals[category] !== undefined) {
-
             categoryTotals[category] += amount;
-
         }
-
     }
 
-    // Update the webpage
     document.getElementById("foodTotal").textContent =
         formatMoney(categoryTotals.Food);
 
@@ -212,37 +166,31 @@ function updateCategoryTotals() {
 
     document.getElementById("otherTotal").textContent =
         formatMoney(categoryTotals.Other);
-
 }
 
-// ==========================================
-// 9. HANDLE USER FORM SUBMISSION
-// ==========================================
+// 9. HANDLE FORM SUBMISSION
 
 expenseForm.addEventListener("submit", function(event) {
 
-    // Prevent the page from refreshing
     event.preventDefault();
 
-    // Collect user input
     let name = expenseNameInput.value.trim();
-
     let amount = Number(expenseAmountInput.value);
-
     let category = expenseCategoryInput.value;
 
-    // Validate user input
-    if (name === "" || category === "" ||
-        !Number.isFinite(amount) || amount <= 0) {
+    if (
+        name === "" ||
+        category === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
 
         formMessage.textContent =
             "Please enter a valid expense name, amount and category.";
 
         return;
-
     }
 
-    // Store the new expense in the array
     let newExpense = {
         name: name,
         amount: amount,
@@ -251,25 +199,20 @@ expenseForm.addEventListener("submit", function(event) {
 
     expenses.push(newExpense);
 
-    // Display success message
     formMessage.textContent =
         "Expense added successfully!";
 
-    // Update the dashboard
     updateSummary();
 
     displayExpenses();
 
     updateCategoryTotals();
 
-    // Clear the form
     expenseForm.reset();
 
 });
 
-// ==========================================
-// 10. INITIALIZE THE APPLICATION
-// ==========================================
+// 10. INITIALIZE APPLICATION
 
 function initializeApp() {
 
@@ -287,5 +230,6 @@ function initializeApp() {
 
 }
 
-// Start the application
+// START APPLICATION
+
 initializeApp();
